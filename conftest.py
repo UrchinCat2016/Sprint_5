@@ -1,8 +1,10 @@
 import pytest
 from selenium import webdriver
 
-from data import Advertisement, BASE_URL, make_user
-from helpers import log_in, log_out, register_user, visible
+from data import BASE_URL
+from helpers import (
+    log_in, log_out, make_advertisement, make_user, register_user, visible,
+)
 from locators import HomeLocators
 
 
@@ -46,4 +48,4 @@ def authenticated_user(driver, registered_user):
 
 @pytest.fixture
 def advertisement():
-    return Advertisement()
+    return make_advertisement()

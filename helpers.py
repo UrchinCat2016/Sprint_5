@@ -1,9 +1,20 @@
+from secrets import token_hex
+from uuid import uuid4
+
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.color import Color
 from selenium.webdriver.support.ui import WebDriverWait
 
-from data import WAIT_TIMEOUT
+from data import Advertisement, User, WAIT_TIMEOUT
 from locators import AuthLocators, HomeLocators
+
+
+def make_user():
+    return User(f"student{uuid4().hex}@example.com", f"Qa5!{token_hex(6)}")
+
+
+def make_advertisement():
+    return Advertisement(title=f"Книга Sprint5 {uuid4().hex[:12]}")
 
 
 def visible(driver, locator):
